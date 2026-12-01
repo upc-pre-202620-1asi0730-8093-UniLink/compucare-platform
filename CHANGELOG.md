@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-01
+
+### Changed
+- The payment gateway uses Stripe test mode (`StripePaymentGateway`) instead of Culqi sandbox, because Culqi requires a RUC to enable its test environment. Only `sk_test_` keys are accepted and no card data is stored.
+- Quotations, subscriptions, renewals and sign-up charges confirm a Stripe PaymentIntent in PEN with the test PaymentMethod (`pm_...`); the receipt is the PaymentIntent id.
+- Docker compose files pass the `Stripe__SecretKey` setting to the API container.
+
 ## [2.0.0] - 2026-11-30
 
 ### Added
