@@ -9,5 +9,6 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=server=host.docker.internal;port=3306;user=root;password=password;database=compucare-platform
       - TokenSettings__Secret=local-signing-secret-for-jwt-auth
+      - Culqi__SecretKey=${Culqi__SecretKey:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
