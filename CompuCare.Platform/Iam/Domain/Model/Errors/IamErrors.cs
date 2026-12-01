@@ -33,13 +33,13 @@ public static class IamErrors
         Error.NotFound("Iam.PlanNotFound", "The selected plan was not found.");
 
     public static readonly Error InvalidPaymentData =
-        Error.Validation("Iam.InvalidPaymentData", "A Culqi sandbox card token is required to pay the plan.");
+        Error.Validation("Iam.InvalidPaymentData", "A Stripe test card is required to pay the plan.");
 
     public static readonly Error PaymentDeclined =
-        Error.Validation("Iam.PaymentDeclined", "The Culqi sandbox declined the test card.");
+        Error.Validation("Iam.PaymentDeclined", "Stripe (test mode) declined the test card.");
 
     public static readonly Error PaymentGatewayUnavailable =
-        Error.Failure("Iam.PaymentGatewayUnavailable", "The Culqi sandbox is not configured or could not be reached.");
+        Error.Failure("Iam.PaymentGatewayUnavailable", "The Stripe test-mode gateway is not configured or could not be reached.");
 
     public static readonly Error InvalidResetToken =
         Error.Validation("Iam.InvalidResetToken", "The reset token is invalid or expired.");

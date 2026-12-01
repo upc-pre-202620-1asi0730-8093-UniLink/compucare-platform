@@ -47,9 +47,9 @@ public class SubscriptionsController(
     }
 
     [HttpPost]
-    [EndpointSummary("Subscribe to a plan (Culqi sandbox)")]
+    [EndpointSummary("Subscribe to a plan (Stripe test mode)")]
     [EndpointDescription(
-        "Charges the plan price with a Culqi test card token and subscribes my company to the plan, or switches " +
+        "Charges the plan price with a Stripe test PaymentMethod and subscribes my company to the plan, or switches " +
         "the current subscription to it. Only sandbox keys (sk_test_) are accepted")]
     [ProducesResponseType(typeof(BalanceResource), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -70,8 +70,8 @@ public class SubscriptionsController(
     }
 
     [HttpPost("renew")]
-    [EndpointSummary("Renew my subscription (Culqi sandbox)")]
-    [EndpointDescription("Charges the current plan price with a Culqi test card token and starts a new billing period")]
+    [EndpointSummary("Renew my subscription (Stripe test mode)")]
+    [EndpointDescription("Charges the current plan price with a Stripe test PaymentMethod and starts a new billing period")]
     [ProducesResponseType(typeof(BalanceResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status402PaymentRequired)]

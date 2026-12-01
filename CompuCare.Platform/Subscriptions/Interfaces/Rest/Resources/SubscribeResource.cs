@@ -3,7 +3,7 @@ namespace CompuCare.Platform.Subscriptions.Interfaces.Rest.Resources;
 public record BillingResource(string Name, string Email);
 
 /// <summary>
-///     Card token created by Culqi Checkout in the browser (sandbox).
+///     Stripe PaymentMethod id (pm_...) created by Stripe.js in the browser (test mode).
 /// </summary>
 public record PaymentTokenResource(string Token);
 

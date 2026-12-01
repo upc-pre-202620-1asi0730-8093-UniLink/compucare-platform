@@ -19,7 +19,7 @@ public interface ISubscriptionsContextFacade
     Task<int> ActivateSubscription(int companyId, int planId, CancellationToken cancellationToken);
 
     /// <summary>
-    ///     Charges the price of a plan with a Culqi sandbox card token, before the company exists (sign-up).
+    ///     Charges the price of a plan with a Stripe test PaymentMethod, before the company exists (sign-up).
     /// </summary>
     Task<PaymentOutcome> ChargePlan(int planId, string token, string email, CancellationToken cancellationToken);
 

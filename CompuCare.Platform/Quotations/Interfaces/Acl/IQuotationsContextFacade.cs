@@ -17,7 +17,7 @@ public interface IQuotationsContextFacade
         CancellationToken cancellationToken);
 
     /// <summary>
-    ///     Charges a Culqi sandbox card token. Used by other contexts (subscriptions, sign-up) because the
+    ///     Charges a Stripe test PaymentMethod. Used by other contexts (subscriptions, sign-up) because the
     ///     payment gateway belongs to the Quotations and Payments context.
     /// </summary>
     Task<PaymentOutcome> ChargeCard(decimal amount, string email, string token, string description,

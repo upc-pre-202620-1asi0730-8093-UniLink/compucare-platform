@@ -4,7 +4,7 @@ namespace CompuCare.Platform.Subscriptions.Application.Internal.OutboundServices
 
 /// <summary>
 ///     ACL service used by the Subscriptions context to charge plans through the Quotations and Payments
-///     context, which owns the Culqi sandbox gateway.
+///     context, which owns the Stripe test-mode gateway.
 /// </summary>
 public class ExternalPaymentService(IQuotationsContextFacade quotationsContextFacade)
 {
