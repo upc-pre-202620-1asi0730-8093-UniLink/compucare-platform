@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-11-30
+
+### Added
+- Culqi sandbox payment gateway (`IPaymentGateway` and `CulqiPaymentGateway`) in the Quotations and Payments context; only `sk_test_` keys are accepted and no card data is stored.
+- Approved quotations are charged with a Culqi test card token; the receipt is the Culqi charge id.
+- Plan subscriptions and renewals are charged with Culqi before they are activated.
+- Company sign-up with a plan charges the first month before the company is created.
+
+### Changed
+- Payment errors are localized: declined card (`402`) and gateway not configured or unreachable (`503`).
+- Docker compose files pass the `Culqi__SecretKey` setting to the API container.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
