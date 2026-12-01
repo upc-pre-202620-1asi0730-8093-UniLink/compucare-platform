@@ -14,4 +14,4 @@ services:
       - DATABASE_PASSWORD=${DATABASE_PASSWORD}
       - DATABASE_SCHEMA=${DATABASE_SCHEMA}
       - TokenSettings__Secret=${TokenSettings__Secret}
-      - Culqi__SecretKey=${Culqi__SecretKey}
+      - Stripe__SecretKey=${Stripe__SecretKey}
