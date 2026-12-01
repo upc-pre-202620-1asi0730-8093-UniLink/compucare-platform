@@ -24,8 +24,8 @@ As a frontend developer, I want to exchange credentials for a token so that I ca
 ### TS-IAM-002 — Register a Company
 As a frontend developer, I want to register a company with its first administrator so that a new customer can start using CompuCare.
 
-- `POST /api/v1/auth/register` with `{ company: { name, ruc }, admin: { name, email, password }, planId?, payment?: { token } }` → `201 Created` with `{ user, company }`. With `planId`, `payment.token` is a Culqi Checkout test token: the plan price is charged in the Culqi sandbox **before** the company is created, using the admin email as payer email.
-- A card declined by Culqi → `402 Payment Required`; the sandbox not configured or unreachable → `503 Service Unavailable`. No company or user is created in either case.
+- `POST /api/v1/auth/register` with `{ company: { name, ruc }, admin: { name, email, password }, planId?, payment?: { token } }` → `201 Created` with `{ user, company }`. With `planId`, `payment.token` is a Stripe test PaymentMethod id (`pm_...`) created by Stripe.js: the plan price is charged in Stripe test mode **before** the company is created, using the admin email as payer email.
+- A card declined by Stripe → `402 Payment Required`; Stripe not configured or unreachable → `503 Service Unavailable`. No company or user is created in either case.
 - A RUC without 11 digits, a missing field, or a password shorter than six characters → `400 Bad Request`.
 - A registered RUC or email → `409 Conflict`. An unknown `planId` → `404 Not Found`.
 
@@ -90,9 +90,9 @@ As a frontend developer, I want the plan catalog so that I can show prices on th
 As a frontend developer, I want the coverage balance of my company.
 
 - `GET /api/v1/subscriptions/balance` → `200 OK` with `hoursTotal`, `hoursUsed`, `hoursRemaining`, `percentUsed`, `preventiveTotal`, `preventiveUsed`, `preventiveRemaining`, `startedAt`, `renewsAt`; `404 Not Found` without a subscription.
-- `POST /api/v1/subscriptions` with `planId`, `billing: { name, email }`, `payment: { token }` → charges the plan price in the Culqi sandbox and returns `201 Created` with the balance.
-- `POST /api/v1/subscriptions/renew` with `token`, `email` → charges the current plan price in the Culqi sandbox and returns `200 OK` with a new period.
-- Missing token or billing data → `400 Bad Request`; card declined by Culqi → `402 Payment Required`; sandbox not configured or unreachable → `503 Service Unavailable`. The subscription does not change when the charge fails.
+- `POST /api/v1/subscriptions` with `planId`, `billing: { name, email }`, `payment: { token }` → charges the plan price in Stripe test mode and returns `201 Created` with the balance.
+- `POST /api/v1/subscriptions/renew` with `token`, `email` → charges the current plan price in Stripe test mode and returns `200 OK` with a new period.
+- Missing token or billing data → `400 Bad Request`; card declined by Stripe → `402 Payment Required`; Stripe not configured or unreachable → `503 Service Unavailable`. The subscription does not change when the charge fails.
 
 ### TS-SUB-003 — Schedule Preventive Maintenance
 As a frontend developer, I want to book preventive visits for some devices.
@@ -140,8 +140,8 @@ As a frontend developer, I want company administrators to decide on quotations.
 
 - `GET /api/v1/quotes` → `200 OK`; administrators see their company's, technicians their own, `sysadmin` all of them.
 - `PUT /api/v1/quotes/{id}/status` with `status: "APPROVED" | "REJECTED"` → `200 OK`. Rejecting pauses the ticket; approving resumes it when no other quotation is rejected.
-- `POST /api/v1/quotes/{id}/pay` with `token`, `email` → charges the quotation total in the Culqi sandbox and returns `200 OK` with status `PAID`, `paidAt` and `receipt` (the Culqi charge id, `chr_test_...`). No card data reaches or is stored by the API.
-- A quotation that is not `APPROVED` → `409 Conflict` (checked before charging); card declined → `402 Payment Required`; sandbox not configured or unreachable → `503 Service Unavailable`.
+- `POST /api/v1/quotes/{id}/pay` with `token`, `email` → charges the quotation total in Stripe test mode and returns `200 OK` with status `PAID`, `paidAt` and `receipt` (the Stripe PaymentIntent id, `pi_...`). No card data reaches or is stored by the API.
+- A quotation that is not `APPROVED` → `409 Conflict` (checked before charging); card declined → `402 Payment Required`; Stripe not configured or unreachable → `503 Service Unavailable`.
 
 ---
 
