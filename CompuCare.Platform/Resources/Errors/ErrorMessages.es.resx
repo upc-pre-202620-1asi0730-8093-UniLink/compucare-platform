@@ -55,7 +55,7 @@
     <value>El plan seleccionado no fue encontrado.</value>
   </data>
   <data name="InvalidPaymentData" xml:space="preserve">
-    <value>Se requiere un token de tarjeta de prueba de Culqi (sandbox) y un correo de pago válido.</value>
+    <value>Se requiere una tarjeta de prueba de Stripe (modo test) y un correo de pago válido.</value>
   </data>
   <data name="InvalidResetToken" xml:space="preserve">
     <value>El código de recuperación no es válido o expiró.</value>
@@ -166,9 +166,9 @@
     <value>La notificación especificada no fue encontrada.</value>
   </data>
   <data name="PaymentDeclined" xml:space="preserve">
-    <value>El sandbox de Culqi rechazó la tarjeta de prueba. Intenta con otra tarjeta de prueba.</value>
+    <value>Stripe (modo test) rechazó la tarjeta de prueba. Intenta con otra tarjeta de prueba.</value>
   </data>
   <data name="PaymentGatewayUnavailable" xml:space="preserve">
-    <value>La pasarela de pagos sandbox de Culqi no está configurada o no responde.</value>
+    <value>La pasarela de pagos de Stripe (modo test) no está configurada o no responde.</value>
   </data>
 </root>

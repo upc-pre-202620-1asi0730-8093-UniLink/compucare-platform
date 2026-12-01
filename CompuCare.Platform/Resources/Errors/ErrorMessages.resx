@@ -55,7 +55,7 @@
     <value>The selected plan was not found.</value>
   </data>
   <data name="InvalidPaymentData" xml:space="preserve">
-    <value>A Culqi sandbox card token and a valid payer email are required.</value>
+    <value>A Stripe test card and a valid payer email are required.</value>
   </data>
   <data name="InvalidResetToken" xml:space="preserve">
     <value>The reset token is invalid or expired.</value>
@@ -166,9 +166,9 @@
     <value>The specified notification was not found.</value>
   </data>
   <data name="PaymentDeclined" xml:space="preserve">
-    <value>The Culqi sandbox declined the test card. Try another test card.</value>
+    <value>Stripe (test mode) declined the test card. Try another test card.</value>
   </data>
   <data name="PaymentGatewayUnavailable" xml:space="preserve">
-    <value>The Culqi sandbox payment gateway is not configured or could not be reached.</value>
+    <value>The Stripe test-mode payment gateway is not configured or could not be reached.</value>
   </data>
 </root>

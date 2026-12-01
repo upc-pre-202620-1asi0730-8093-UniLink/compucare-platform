@@ -97,10 +97,10 @@ public class QuotationsController(
 
     [HttpPost("{quotationId:int}/pay")]
     [Authorize(UserRoles.Administrator, UserRoles.CompanyManager)]
-    [EndpointSummary("Pay a quotation (Culqi sandbox)")]
+    [EndpointSummary("Pay a quotation (Stripe test mode)")]
     [EndpointDescription(
-        "Charges an approved quotation with a Culqi test card token created by Culqi Checkout in the browser. " +
-        "Only sandbox keys (sk_test_) are accepted and no card data is stored; the receipt is the Culqi charge id")]
+        "Charges an approved quotation with a Stripe test PaymentMethod (pm_...) created by Stripe.js in the browser. " +
+        "Only test keys (sk_test_) are accepted and no card data is stored; the receipt is the Stripe PaymentIntent id")]
     [ProducesResponseType(typeof(QuotationResource), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status402PaymentRequired)]

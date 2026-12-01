@@ -28,12 +28,12 @@ public static class QuotationsErrors
 
     public static readonly Error InvalidPaymentData =
         Error.Validation("Quotations.InvalidPaymentData",
-            "A Culqi sandbox card token and a valid payer email are required.");
+            "A Stripe test card and a valid payer email are required.");
 
     public static readonly Error PaymentDeclined =
-        Error.Validation("Quotations.PaymentDeclined", "The Culqi sandbox declined the test card.");
+        Error.Validation("Quotations.PaymentDeclined", "Stripe (test mode) declined the test card.");
 
     public static readonly Error PaymentGatewayUnavailable =
         Error.Failure("Quotations.PaymentGatewayUnavailable",
-            "The Culqi sandbox is not configured or could not be reached.");
+            "The Stripe test-mode gateway is not configured or could not be reached.");
 }

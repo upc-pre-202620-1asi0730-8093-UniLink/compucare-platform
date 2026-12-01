@@ -2,7 +2,7 @@ namespace CompuCare.Platform.Iam.Domain.Model.Commands;
 
 /// <summary>
 ///     Registers a company together with its first administrator and, optionally, a subscription plan paid
-///     with a Culqi sandbox card token.
+///     with a Stripe test PaymentMethod.
 /// </summary>
 public record SignUpCompanyCommand(
     string CompanyName,
