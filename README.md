@@ -15,7 +15,7 @@
   - `Companies`: companies, their locations, and their equipment, including the assignment history of every device.
   - `Subscriptions`: the plan catalog, each company's subscription, support-hour consumption, and preventive maintenance visits.
   - `ServiceRequests`: the ticket lifecycle — report, assign, diagnose, resolve, cancel — and its timeline.
-  - `Quotations`: quotations issued by technicians, their approval, and their payment through the Culqi sandbox payment gateway.
+  - `Quotations`: quotations issued by technicians, their approval, and their payment through Stripe in test mode.
   - `Notifications`: in-app messages for each user.
   - `Shared`: cross-cutting abstractions every other context depends on — the aggregate-root base class, `Result<T>`/`Error` (see [ADR-003](docs/adrs.md#adr-003-functional-result-pattern-and-discriminated-error-model)), the EF Core base repository, the audit and domain-event interceptors, and the REST-layer problem-details plumbing (see [ADR-009](docs/adrs.md#adr-009-rfc-9457-problem-details-with-a-readable-message)).
 - **Domain layer**: aggregate roots, entities, value objects, and strongly-typed identifiers (see [ADR-004](docs/adrs.md#adr-004-strongly-typed-identifiers-with-zero-allocation-record-structs)).
@@ -44,9 +44,9 @@
 
 - `IAM`: sign-in (`POST /api/v1/auth/login`), company registration (`POST /api/v1/auth/register`), password recovery (`POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password`), signed-in user (`GET /api/v1/auth/me`), employees (`GET`/`POST /api/v1/employees`), technicians (`GET /api/v1/technicians`), profile and password (`PATCH /api/v1/users/{id}`, `PUT /api/v1/users/{id}/password`)
 - `Companies`: locations (`GET`/`POST /api/v1/locations`, `PATCH /api/v1/locations/{id}`), equipment (`GET`/`POST /api/v1/equipments`), assignment (`PUT /api/v1/equipments/{id}/assign`), history (`GET /api/v1/equipments/{id}/history`)
-- `Subscriptions`: plans (`GET /api/v1/plans`), balance (`GET /api/v1/subscriptions/balance`), subscribe and renew paid with Culqi sandbox (`POST /api/v1/subscriptions`, `POST /api/v1/subscriptions/renew`), maintenance visits (`GET`/`POST /api/v1/maintenances`)
+- `Subscriptions`: plans (`GET /api/v1/plans`), balance (`GET /api/v1/subscriptions/balance`), subscribe and renew paid with Stripe test mode (`POST /api/v1/subscriptions`, `POST /api/v1/subscriptions/renew`), maintenance visits (`GET`/`POST /api/v1/maintenances`)
 - `ServiceRequests`: tickets (`GET`/`POST /api/v1/tickets`), cancel, assign, start, and resolve (`PUT /api/v1/tickets/{id}/cancel|assign|start|diagnosis`)
-- `Quotations`: quotes (`GET`/`POST /api/v1/quotes`), approval (`PUT /api/v1/quotes/{id}/status`), payment with Culqi sandbox (`POST /api/v1/quotes/{id}/pay`)
+- `Quotations`: quotes (`GET`/`POST /api/v1/quotes`), approval (`PUT /api/v1/quotes/{id}/status`), payment with Stripe test mode (`POST /api/v1/quotes/{id}/pay`)
 - `Notifications`: my notifications (`GET /api/v1/notifications`), mark as read (`PUT /api/v1/notifications/{id}/read`)
 - RFC 9457 `ProblemDetails` for every error response (see [ADR-009](docs/adrs.md#adr-009-rfc-9457-problem-details-with-a-readable-message))
 - Localized error messages, selected from the request's `Accept-Language` header (`en` default, `es` supported)
@@ -88,20 +88,20 @@ dotnet run --project CompuCare.Platform
 
 Open the interactive OpenAPI document at `/scalar/v1`.
 
-### Culqi sandbox payments
+### Stripe test-mode payments
 
-Plan subscriptions, renewals and approved quotations are charged through [Culqi](https://docs.culqi.com/) in **sandbox (integration) mode only**. The web application opens Culqi Checkout with the public test key (`pk_test_...`), Culqi returns a one-time card token, and the API charges that token with the secret test key (`sk_test_...`). Card numbers never reach the API.
+Plan subscriptions, renewals and approved quotations are charged through [Stripe](https://docs.stripe.com/) in **test mode only**. The web application collects the card with Stripe.js and the publishable test key (`pk_test_...`); Stripe returns a PaymentMethod id (`pm_...`) and the API creates and confirms a PaymentIntent with the secret test key (`sk_test_...`). Card numbers never reach the API, and the receipt stored for a quotation is the PaymentIntent id (`pi_...`).
 
 Store the secret test key outside the repository, for example with user secrets:
 
 ```bash
 dotnet user-secrets init --project CompuCare.Platform
-dotnet user-secrets set "Culqi:SecretKey" "sk_test_..." --project CompuCare.Platform
+dotnet user-secrets set "Stripe:SecretKey" "sk_test_..." --project CompuCare.Platform
 ```
 
-or with the `Culqi__SecretKey` environment variable. The gateway refuses any key that does not start with `sk_test_` and answers `503 Service Unavailable` until one is configured.
+or with the `Stripe__SecretKey` environment variable. The gateway refuses any key that does not start with `sk_test_` and answers `503 Service Unavailable` until one is configured. Charges use the currency in `Stripe:Currency` (`pen` by default).
 
-Use only the [published Culqi test cards](https://docs.culqi.com/es/documentacion/pagos-online/tarjetas-de-prueba), for example Visa `4111 1111 1111 1111` (09/30, CVV 123) for an approved charge, or Visa `4000 0400 0000 0008` (03/30, CVV 295) for `insufficient_funds`.
+Use only the [Stripe test cards](https://docs.stripe.com/testing): `4242 4242 4242 4242` with any future date and any CVC is approved, `4000 0000 0000 9995` is declined with `insufficient_funds` and `4000 0000 0000 0002` with a generic decline. Server-side tests can use the test PaymentMethod `pm_card_visa`.
 
 ### Run the tests
 

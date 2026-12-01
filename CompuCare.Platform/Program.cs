@@ -36,8 +36,8 @@ using CompuCare.Platform.Quotations.Application.Internal.QueryServices;
 using CompuCare.Platform.Quotations.Application.QueryServices;
 using CompuCare.Platform.Quotations.Application.Internal.OutboundServices;
 using CompuCare.Platform.Quotations.Domain.Repositories;
-using CompuCare.Platform.Quotations.Infrastructure.Payments.Culqi.Configuration;
-using CompuCare.Platform.Quotations.Infrastructure.Payments.Culqi.Services;
+using CompuCare.Platform.Quotations.Infrastructure.Payments.Stripe.Configuration;
+using CompuCare.Platform.Quotations.Infrastructure.Payments.Stripe.Services;
 using CompuCare.Platform.Quotations.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using CompuCare.Platform.Quotations.Interfaces.Acl;
 using CompuCare.Platform.Resources.Errors;
@@ -204,11 +204,11 @@ builder.Services.AddScoped<QuotationsAcl.ExternalServiceRequestService>();
 builder.Services.AddScoped<QuotationsAcl.ExternalUserService>();
 builder.Services.AddScoped<QuotationsAcl.ExternalNotificationService>();
 
-// Culqi sandbox payment gateway (BC05 Quotations and Payments). Only sk_test_ keys are used.
-builder.Services.Configure<CulqiSettings>(builder.Configuration.GetSection("Culqi"));
-builder.Services.AddHttpClient<IPaymentGateway, CulqiPaymentGateway>((serviceProvider, client) =>
+// Stripe test-mode payment gateway (BC05 Quotations and Payments). Only sk_test_ keys are used.
+builder.Services.Configure<StripeSettings>(builder.Configuration.GetSection("Stripe"));
+builder.Services.AddHttpClient<IPaymentGateway, StripePaymentGateway>((serviceProvider, client) =>
 {
-    var settings = serviceProvider.GetRequiredService<IOptions<CulqiSettings>>().Value;
+    var settings = serviceProvider.GetRequiredService<IOptions<StripeSettings>>().Value;
     client.BaseAddress = new Uri(settings.ApiBaseUrl.EndsWith('/') ? settings.ApiBaseUrl : settings.ApiBaseUrl + "/");
     client.Timeout = TimeSpan.FromSeconds(30);
 });

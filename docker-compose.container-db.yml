@@ -25,7 +25,7 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=server=mysql;port=3306;user=root;password=password;database=compucare-platform
       - TokenSettings__Secret=local-signing-secret-for-jwt-auth
-      - Culqi__SecretKey=${Culqi__SecretKey:-}
+      - Stripe__SecretKey=${Stripe__SecretKey:-}
     depends_on:
       mysql:
         condition: service_healthy
