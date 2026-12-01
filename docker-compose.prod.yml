@@ -1,6 +1,6 @@
 services:
   api:
-    image: compucare-platform:1.0.0
+    image: compucare-platform:2.0
     build:
       context: .
       dockerfile: Dockerfile
@@ -14,3 +14,4 @@ services:
       - DATABASE_PASSWORD=${DATABASE_PASSWORD}
       - DATABASE_SCHEMA=${DATABASE_SCHEMA}
       - TokenSettings__Secret=${TokenSettings__Secret}
+      - Culqi__SecretKey=${Culqi__SecretKey}
